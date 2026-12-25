@@ -6,16 +6,20 @@
 **全程离线**：Manifest 里没有 `INTERNET` 权限，朗读后端二选一——APK 内置的 sherpa-onnx 标贝女声权重，
 或手机自带的系统 TTS 引擎，在朗读面板里随时切换。
 
-| 书架 | 阅读页 + 章节跳转 | 设置 |
-| --- | --- | --- |
-| ![书架](image/首页.png) | ![阅读页](image/阅读.png) | ![设置](image/设置.png) |
+<table>
+  <tr>
+    <td align="center"><img src="image/首页.png" width="220" alt="书架"><br><sub>书架：导入、改名、删除、阅读进度</sub></td>
+    <td align="center"><img src="image/阅读.png" width="220" alt="阅读页与章节列表"><br><sub>阅读页 + 章节列表（自动定位当前章、可输入章号跳转）</sub></td>
+    <td align="center"><img src="image/设置.png" width="220" alt="设置页"><br><sub>设置：朗读引擎、内置模型、音色、阅读偏好</sub></td>
+  </tr>
+</table>
 
 ## 功能
 
 | 模块 | 说明 |
 | --- | --- |
 | 导入 | 系统文件选择器挑 TXT，自动识别 UTF-8 / UTF-16 / GBK / GB18030，副本存进应用私有目录，之后不再依赖文件授权；书卡右上角可直接改名、删除 |
-| 章节识别 | 强规则：`第X章/回/节/卷/篇/折/幕/话`、`Chapter 1`、`楔子/序章/番外/后记`；弱规则：`1.标题`、`【标题】`（要求编号基本递增）；同名标题只保留最后一次出现，避免把书前目录当章节；单章正文不足 60 字不切；识别不出就按 4000 字兜底分段 |
+| 章节识别 | 强规则：`第X章/回/节/卷/篇/折/幕/话`、`Chapter|Section|Part|Episode 1`、`楔子/序章/序言/自序/引子/前言/题记/卷首语/尾声/终章/大结局/完结感言/后记/附录/番外`；弱规则：`1.标题`、`【标题】`（要求编号基本递增）；同名标题只保留最后一次出现，避免把书前目录当章节；单章正文不足 60 字不切；一条标题都识别不出就按 4000 字兜底分段 |
 | 章节列表 | 顶栏「章节」打开，自动滚到正在读的那一章；`第几章` 输入框 + 跳转按钮可直接定位（几千章的书不用从头翻） |
 | 系统 TTS | `android.speech.tts.TextToSpeech` 调手机自带引擎：不占存储、零权重。`getEngines` / `setCallback` 是隐藏 API，所以引擎列表走 `PackageManager.queryIntentServices(TTS_SERVICE)`，段内进度按已播时长估算 |
 | 内置模型 | 只保留标贝女声（Matcha 声学模型 + vocos 声码器，约 125 MB）：sherpa-onnx（JNI + onnxruntime）本机合成 16-bit 单声道 wav，交给 Media3 播放 |
