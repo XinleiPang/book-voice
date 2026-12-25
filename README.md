@@ -9,8 +9,13 @@
 <table>
   <tr>
     <td align="center"><img src="image/首页.png" width="220" alt="书架"><br><sub>书架：导入、改名、删除、阅读进度</sub></td>
-    <td align="center"><img src="image/阅读.png" width="220" alt="阅读页与章节列表"><br><sub>阅读页 + 章节列表（自动定位当前章、可输入章号跳转）</sub></td>
-    <td align="center"><img src="image/设置.png" width="220" alt="设置页"><br><sub>设置：朗读引擎、内置模型、音色、阅读偏好</sub></td>
+    <td align="center"><img src="image/阅读.png" width="220" alt="阅读页与章节列表"><br><sub>阅读页：跟读高亮 + 章节列表（自动定位当前章、可输章号跳转）</sub></td>
+    <td align="center"><img src="image/语音播放.png" width="220" alt="朗读面板"><br><sub>朗读面板：播放/停止、倍速、定时关闭、引擎与音色</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="image/版面.png" width="220" alt="版面面板"><br><sub>版面面板：字号、翻页方式、五种底色、跟读开关</sub></td>
+    <td align="center"><img src="image/设置.png" width="220" alt="设置页"><br><sub>设置页：朗读引擎、内置模型与解压状态、音色试听、阅读偏好</sub></td>
+    <td></td>
   </tr>
 </table>
 
